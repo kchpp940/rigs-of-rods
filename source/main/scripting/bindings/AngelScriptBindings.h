@@ -103,9 +103,6 @@ void RegisterAutopilot(AngelScript::asIScriptEngine* engine);
 // Register class ScrewpropClass. Defined in ScrewpropClassAngelscript.cpp
 void RegisterScrewprop(AngelScript::asIScriptEngine* engine);
 
-/// defined in VehicleDiagAngelscript.cpp
-void RegisterVehicleDiag(AngelScript::asIScriptEngine* engine);
-
 
 /// @}   //addtogroup Scripting
 

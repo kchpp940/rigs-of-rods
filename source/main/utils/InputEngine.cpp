@@ -392,9 +392,6 @@ InputEvent eventInfo[] = {
     {"ROAD_EDITOR_POINT_DELETE",      EV_ROAD_EDITOR_POINT_DELETE,      "Keyboard EXPL+DELETE",         _LC("InputEvent", "delete road point") },
     {"ROAD_EDITOR_REBUILD_MESH",      EV_ROAD_EDITOR_REBUILD_MESH,      "Keyboard EXPL+B",              _LC("InputEvent", "regenerate road mesh") },
 
-    // Vehicle diagnostic
-    {"COMMON_TOGGLE_VEH_DIAG",         EV_COMMON_TOGGLE_VEH_DIAG,         "Keyboard EXPL+F7",             _LC("InputEvent", "toggle vehicle diagnostic panel")},
-
     // The end, DO NOT MODIFY
     {"", -1, "", ""},
 };

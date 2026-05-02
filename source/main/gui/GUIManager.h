@@ -135,7 +135,6 @@ public:
     GUI::SurveyMap              SurveyMap;
     GUI::DirectionArrow         DirectionArrow;
     GUI::FlexbodyDebug          FlexbodyDebug;
-    GUI::VehicleDiagPanel       VehicleDiagPanel;
     Ogre::Overlay*              MenuWallpaper = nullptr;
 
     // GUI manipulation

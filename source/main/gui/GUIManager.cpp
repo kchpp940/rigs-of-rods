@@ -33,7 +33,6 @@
 #include "GfxActor.h"
 #include "GfxScene.h"
 #include "GUIUtils.h"
-#include "panels/GUI_VehicleDiagPanel.h"
 #include "InputEngine.h"
 #include "Language.h"
 #include "OgreImGui.h"
@@ -163,11 +162,6 @@ void GUIManager::DrawSimulationGui(float dt)
     {
         this->TopMenubar.Draw(dt);
 
-        if (this->VehicleDiagPanel.IsVisible())
-        {
-            this->VehicleDiagPanel.Update(dt, App::GetGameContext()->GetPlayerActor());
-        }
-
         if (this->GameMainMenu.IsVisible())
         {
             this->GameMainMenu.Draw();
@@ -204,11 +198,6 @@ void GUIManager::DrawSimGuiBuffered(GfxActor* player_gfx_actor)
     if (player_gfx_actor && !this->GameMainMenu.IsVisible())
     {
         this->VehicleInfoTPanel.Draw(player_gfx_actor);
-    }
-
-    if (this->VehicleDiagPanel.IsVisible())
-    {
-        this->VehicleDiagPanel.Draw();
     }
 
     if (!this->ConsoleWindow.IsVisible())
@@ -560,21 +549,6 @@ void GUIManager::UpdateInputEvents(float dt)
         if (App::GetInputEngine()->getEventBoolValueBounce(EV_COMMON_TOGGLE_STATS))
         {
             this->SimPerfStats.SetVisible(!this->SimPerfStats.IsVisible());
-        }
-
-        // EV_COMMON_TOGGLE_VEH_DIAG - Vehicle diagnostic panel
-        if (App::GetInputEngine()->getEventBoolValueBounce(EV_COMMON_TOGGLE_VEH_DIAG))
-        {
-            if (App::ui_veh_diag_enabled->getBool())
-            {
-                this->VehicleDiagPanel.SetVisible(false);
-                App::ui_veh_diag_enabled->setVal("false");
-            }
-            else
-            {
-                this->VehicleDiagPanel.SetVisible(true);
-                App::ui_veh_diag_enabled->setVal("true");
-            }
         }
 
         if (App::GetCameraManager()->GetCurrentBehavior() != CameraManager::CAMERA_BEHAVIOR_FREE)
