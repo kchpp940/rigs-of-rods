@@ -135,6 +135,7 @@ set(SOURCE_FILES
         gui/panels/GUI_MultiplayerClientList.{h,cpp}
         gui/panels/GUI_NodeBeamUtils.{h,cpp}
         gui/panels/GUI_VehicleInfoTPanel.{h,cpp}
+        gui/panels/GUI_VehicleDiagPanel.{h,cpp}
         gui/panels/GUI_ScriptMonitor.{h,cpp}
         gui/panels/GUI_SimPerfStats.{h,cpp}
         gui/panels/GUI_SurveyMap.{h,cpp}
@@ -258,6 +259,7 @@ if (ROR_USE_ANGELSCRIPT)
             scripting/bindings/TurbojetAngelscript.cpp
             scripting/bindings/TurbopropAngelscript.cpp
             scripting/bindings/VehicleAiAngelscript.cpp
+            scripting/bindings/VehicleDiagAngelscript.cpp
             )
 endif ()
 

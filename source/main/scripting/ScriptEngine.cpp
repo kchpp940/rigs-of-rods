@@ -188,6 +188,7 @@ void ScriptEngine::init()
     RegisterGameScript(engine);    // GameScriptClass
     RegisterScriptEvents(engine);  // scriptEvents
     RegisterGenericFileFormat(engine); // TokenType, GenericDocumentClass, GenericDocReaderClass
+    RegisterVehicleDiag(engine);   // VehicleDiagnosticData, WheelDiagnosticData, ShockDiagnosticData
 
     // now the global instances
     result = engine->RegisterGlobalProperty("GameScriptClass game", &m_game_script); ROR_ASSERT(result>=0);

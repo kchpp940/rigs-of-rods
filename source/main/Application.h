@@ -827,6 +827,8 @@ extern CVar* ui_hide_gui;                  //!< bool; The 'hide GUI' hotkey stat
 extern CVar* ui_default_truck_dash;        //!< string; name of the '.dashboard' file in modcache.
 extern CVar* ui_default_boat_dash;         //!< string; name of the '.dashboard' file in modcache.
 extern CVar* ui_always_show_fullsize;
+extern CVar* ui_veh_diag_enabled;          //!< bool; Enable vehicle diagnostic panel
+extern CVar* ui_veh_diag_suspension_detail; //!< bool; Show detailed suspension info in diagnostic panel
 
 // ------------------------------------------------------------------------------------------------
 // Global objects
