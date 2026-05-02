@@ -731,8 +731,9 @@ void VehicleInfoTPanel::DrawVehicleBasicsUI(RoR::GfxActor* actorx)
         this->DrawCustomLightButtons(actorx);
     }
 
-    const bool has_engine = actorx->GetActor()->ar_engine != nullptr;
-    const bool engine_running = has_engine && actorx->GetActor()->ar_engine->isRunning();
+    const ActorSB& simbuf = actorx->GetSimDataBuffer();
+    const bool has_engine = simbuf.simbuf_has_engine;
+    const bool engine_running = has_engine && simbuf.simbuf_engine_running;
     const bool has_transfercase = actorx->GetActor()->getTransferCaseMode() != nullptr;
     const bool has_4wd = has_transfercase && actorx->GetActor()->getTransferCaseMode()->tr_ax_2 != -1;
     const bool has_2wd = has_transfercase && actorx->GetActor()->getTransferCaseMode()->tr_2wd;
@@ -756,7 +757,7 @@ void VehicleInfoTPanel::DrawVehicleBasicsUI(RoR::GfxActor* actorx)
 
         this->DrawShiftModeButton(actorx);
 
-        switch (actorx->GetActor()->ar_engine->getAutoMode())
+        switch (simbuf.simbuf_engine_automode)
         {
         case SimGearboxMode::AUTO:
             DrawSingleBulletRow("Shift Up", EV_TRUCK_AUTOSHIFT_UP);
@@ -1011,7 +1012,7 @@ void VehicleInfoTPanel::DrawAntiLockBrakeButton(RoR::GfxActor* actorx)
 
 void VehicleInfoTPanel::DrawActorPhysicsButton(RoR::GfxActor* actorx)
 {
-    if (DrawSingleButtonRow(actorx->GetActor()->ar_physics_paused, m_actor_physics_icon, "Pause Actor Physics", EV_TRUCK_TOGGLE_PHYSICS))
+    if (DrawSingleButtonRow(actorx->GetSimDataBuffer().simbuf_physics_paused, m_actor_physics_icon, "Pause Actor Physics", EV_TRUCK_TOGGLE_PHYSICS))
     {
         actorx->GetActor()->ar_physics_paused = !actorx->GetActor()->ar_physics_paused;
     }
@@ -1098,9 +1099,10 @@ void VehicleInfoTPanel::DrawShiftModeButton(RoR::GfxActor* actorx)
 
 void VehicleInfoTPanel::DrawEngineButton(RoR::GfxActor* actorx)
 {
-    if (DrawSingleButtonRow(actorx->GetActor()->ar_engine->isRunning(), m_engine_icon, "Ignition", EV_TRUCK_TOGGLE_CONTACT))
+    const ActorSB& simbuf = actorx->GetSimDataBuffer();
+    if (DrawSingleButtonRow(simbuf.simbuf_engine_running, m_engine_icon, "Ignition", EV_TRUCK_TOGGLE_CONTACT))
     {
-        if (actorx->GetActor()->ar_engine && actorx->GetActor()->ar_engine->isRunning())
+        if (actorx->GetActor()->ar_engine && simbuf.simbuf_engine_running)
         {
             actorx->GetActor()->ar_engine->toggleContact();
         }

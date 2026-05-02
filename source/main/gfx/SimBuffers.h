@@ -181,6 +181,8 @@ struct ActorSB
     int               simbuf_num_gears                = 0; //!< Gearbox
     float             simbuf_engine_max_rpm           = 0;
     float             simbuf_engine_smoke             = 0;
+    bool              simbuf_engine_running           = false; //!< Engine is running (from Engine::isRunning())
+    SimGearboxMode    simbuf_engine_automode          = SimGearboxMode::AUTO; //!< Gearbox mode (from Engine::getAutoMode())
 
     // Tyre pressure
     float             simbuf_tyre_pressure            = 0;

@@ -1879,6 +1879,8 @@ void RoR::GfxActor::UpdateSimDataBuffer()
         m_simbuf.simbuf_num_gears       = m_actor->ar_engine->getNumGears();
         m_simbuf.simbuf_engine_max_rpm  = m_actor->ar_engine->getShiftUpRPM();
         m_simbuf.simbuf_engine_smoke    = m_actor->ar_engine->getSmoke();
+        m_simbuf.simbuf_engine_running  = m_actor->ar_engine->isRunning();
+        m_simbuf.simbuf_engine_automode = m_actor->ar_engine->getAutoMode();
     }
     if (m_actor->m_num_wheel_diffs > 0)
     {

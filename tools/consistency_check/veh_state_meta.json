@@ -268,6 +268,8 @@
       {"name": "simbuf_num_gears", "description": "档位数", "type": "int", "category": "transmission"},
       {"name": "simbuf_engine_max_rpm", "description": "引擎最大RPM", "type": "float", "category": "engine"},
       {"name": "simbuf_engine_smoke", "description": "引擎烟雾", "type": "float", "category": "engine"},
+      {"name": "simbuf_engine_running", "description": "引擎是否运行", "type": "bool", "category": "engine"},
+      {"name": "simbuf_engine_automode", "description": "换档模式", "type": "SimGearboxMode", "category": "transmission"},
       {"name": "simbuf_tyre_pressure", "description": "胎压", "type": "float", "category": "wheel"},
       {"name": "simbuf_tyre_pressurizing", "description": "胎压变化中", "type": "bool", "category": "wheel"},
       {"name": "simbuf_lightmask", "description": "灯光掩码", "type": "BitMask_t", "category": "lights"},
