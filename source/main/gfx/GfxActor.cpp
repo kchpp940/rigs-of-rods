@@ -1927,6 +1927,76 @@ void RoR::GfxActor::UpdateSimDataBuffer()
     m_simbuf.simbuf_speedo_use_engine_max_rpm = m_actor->ar_guisettings_use_engine_max_rpm;
     m_simbuf.simbuf_shifter_anim_time = m_actor->ar_guisettings_shifter_anim_time;
 
+    // Elements: wheels (diagnostics)
+    m_simbuf.simbuf_wheels.resize(m_actor->ar_num_wheels);
+    for (int i = 0; i < m_actor->ar_num_wheels; ++i)
+    {
+        const wheel_t& src = m_actor->ar_wheels[i];
+        WheelSB& dst = m_simbuf.simbuf_wheels[i];
+
+        dst.simbuf_wh_speed = src.wh_speed;
+        dst.simbuf_debug_rpm = src.debug_rpm;
+        dst.simbuf_debug_torque = src.debug_torque;
+        dst.simbuf_debug_vel = src.debug_vel;
+        dst.simbuf_debug_slip = src.debug_slip;
+        dst.simbuf_debug_force = src.debug_force;
+        dst.simbuf_debug_scaled_cforce = src.debug_scaled_cforce;
+        dst.simbuf_wh_is_detached = src.wh_is_detached;
+        dst.simbuf_wh_arm_node = (src.wh_arm_node != nullptr) ? src.wh_arm_node->pos : NODENUM_INVALID;
+        dst.simbuf_wh_near_attach_node = (src.wh_near_attach_node != nullptr) ? src.wh_near_attach_node->pos : NODENUM_INVALID;
+        dst.simbuf_wh_axis_node_0 = (src.wh_axis_node_0 != nullptr) ? src.wh_axis_node_0->pos : NODENUM_INVALID;
+        dst.simbuf_wh_axis_node_1 = (src.wh_axis_node_1 != nullptr) ? src.wh_axis_node_1->pos : NODENUM_INVALID;
+    }
+
+    // Elements: shocks (diagnostics)
+    m_simbuf.simbuf_shocks.resize(m_actor->ar_num_shocks);
+    for (int i = 0; i < m_actor->ar_num_shocks; ++i)
+    {
+        const beam_t& beam = m_actor->ar_beams[m_actor->ar_shocks[i].beamid];
+        ShockSB& dst = m_simbuf.simbuf_shocks[i];
+
+        dst.simbuf_shock_velocity = beam.debug_v;
+        dst.simbuf_shock_spring_rate = beam.debug_k;
+        dst.simbuf_shock_damping = beam.debug_d;
+        dst.simbuf_shock_node1 = (beam.p1 != nullptr) ? beam.p1->pos : NODENUM_INVALID;
+        dst.simbuf_shock_node2 = (beam.p2 != nullptr) ? beam.p2->pos : NODENUM_INVALID;
+    }
+
+    // Diagnostics: stats
+    m_simbuf.simbuf_num_beams = m_actor->ar_num_beams;
+    m_simbuf.simbuf_num_nodes = m_actor->ar_num_nodes;
+    m_simbuf.simbuf_num_wheels = m_actor->ar_num_wheels;
+    m_simbuf.simbuf_num_wheel_nodes = m_actor->getWheelNodeCount();
+    m_simbuf.simbuf_total_mass = m_actor->getTotalMass();
+    m_simbuf.simbuf_gforces = m_actor->getGForces();
+    m_simbuf.simbuf_gforces_max = m_actor->getMaxGForces();
+
+    int broken_beams = 0;
+    int deformed_beams = 0;
+    float avg_deform = 0.0f;
+    float beam_stress = 0.0f;
+
+    for (int i = 0; i < m_actor->ar_num_beams; ++i)
+    {
+        const beam_t& beam = m_actor->ar_beams[i];
+        if (beam.bm_broken)
+        {
+            broken_beams++;
+        }
+        beam_stress += std::abs(beam.stress);
+        float current_deformation = fabs(beam.L - beam.refL);
+        if (fabs(current_deformation) > 0.0001f && beam.bm_type != BEAM_HYDRO)
+        {
+            deformed_beams++;
+        }
+        avg_deform += current_deformation;
+    }
+
+    m_simbuf.simbuf_broken_beams = broken_beams;
+    m_simbuf.simbuf_deformed_beams = deformed_beams;
+    m_simbuf.simbuf_avg_deform = avg_deform;
+    m_simbuf.simbuf_beam_stress = beam_stress;
+
 }
 
 bool RoR::GfxActor::IsActorLive() const

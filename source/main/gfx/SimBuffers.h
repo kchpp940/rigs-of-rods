@@ -107,6 +107,31 @@ struct AirbrakeSB
     float             simbuf_ab_ratio;
 };
 
+struct WheelSB
+{
+    float             simbuf_wh_speed;
+    float             simbuf_debug_rpm;
+    float             simbuf_debug_torque;
+    Ogre::Vector3     simbuf_debug_vel;
+    Ogre::Vector3     simbuf_debug_slip;
+    Ogre::Vector3     simbuf_debug_force;
+    Ogre::Vector3     simbuf_debug_scaled_cforce;
+    bool              simbuf_wh_is_detached;
+    NodeNum_t         simbuf_wh_arm_node;
+    NodeNum_t         simbuf_wh_near_attach_node;
+    NodeNum_t         simbuf_wh_axis_node_0;
+    NodeNum_t         simbuf_wh_axis_node_1;
+};
+
+struct ShockSB
+{
+    float             simbuf_shock_velocity;
+    float             simbuf_shock_spring_rate;
+    float             simbuf_shock_damping;
+    NodeNum_t         simbuf_shock_node1;
+    NodeNum_t         simbuf_shock_node2;
+};
+
 struct ActorSB
 {
     // PLEASE maintain the same order as in `GfxActor::UpdateSimDataBuffer()`
@@ -193,6 +218,25 @@ struct ActorSB
     float             simbuf_speedo_highest_kph       = 0;
     bool              simbuf_speedo_use_engine_max_rpm = false;
     float             simbuf_shifter_anim_time        = 0.f;
+
+    // Elements: wheels (diagnostics)
+    std::vector<WheelSB> simbuf_wheels;
+
+    // Elements: shocks (diagnostics)
+    std::vector<ShockSB> simbuf_shocks;
+
+    // Diagnostics: stats
+    int               simbuf_num_beams                = 0;
+    int               simbuf_num_nodes                = 0;
+    int               simbuf_num_wheels               = 0;
+    int               simbuf_num_wheel_nodes          = 0;
+    int               simbuf_broken_beams             = 0;
+    int               simbuf_deformed_beams           = 0;
+    float             simbuf_avg_deform                = 0.f;
+    float             simbuf_beam_stress               = 0.f;
+    float             simbuf_total_mass                = 0.f;
+    Ogre::Vector3     simbuf_gforces                   = Ogre::Vector3::ZERO;
+    Ogre::Vector3     simbuf_gforces_max               = Ogre::Vector3::ZERO;
 };
 
 struct GameContextSB

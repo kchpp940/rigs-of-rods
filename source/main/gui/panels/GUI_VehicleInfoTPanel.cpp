@@ -401,7 +401,8 @@ void VehicleInfoTPanel::DrawVehicleStatsUI(RoR::GfxActor* actorx)
         DrawStatsLine(_LC("SimActorStats", "Vehicle destruction: "), "100%");
     }
 
-    const int num_beams = actorx->GetActor()->ar_num_beams;
+    const ActorSB& simbuf = actorx->GetSimDataBuffer();
+    const int num_beams = simbuf.simbuf_num_beams;
     DrawStatsLine(_LC("SimActorStats", "Beam count: "), fmt::format("{}", num_beams));
 
     const float broken_pct = static_cast<float>( Round((float)m_stat_broken_beams / (float)num_beams, 2) * 100.0f );
@@ -418,8 +419,8 @@ void VehicleInfoTPanel::DrawVehicleStatsUI(RoR::GfxActor* actorx)
 
     ImGui::NewLine();
 
-    const int num_nodes = actorx->GetActor()->ar_num_nodes;
-    const int num_wheelnodes = actorx->GetActor()->getWheelNodeCount();
+    const int num_nodes = simbuf.simbuf_num_nodes;
+    const int num_wheelnodes = simbuf.simbuf_num_wheel_nodes;
     DrawStatsLine(_LC("SimActorStats", "Node count: "), fmt::format("{} (wheels: {})", num_nodes, num_wheelnodes));
     if (App::gfx_speedo_imperial->getBool())
     {
@@ -634,43 +635,28 @@ void VehicleInfoTPanel::SetVisible(TPanelMode mode, TPanelFocus focus)
 
 void VehicleInfoTPanel::UpdateStats(float dt, ActorPtr actor)
 {
-    //taken from TruckHUD.cpp (now removed)
-    beam_t* beam = actor->ar_beams;
-    float average_deformation = 0.0f;
-    float beamstress = 0.0f;
-    float mass = actor->getTotalMass();
-    int beambroken = 0;
-    int beamdeformed = 0;
-    Ogre::Vector3 gcur = actor->getGForces();
-    Ogre::Vector3 gmax = actor->getMaxGForces();
-
-    for (int i = 0; i < actor->ar_num_beams; i++ , beam++)
+    // Read from snapshot buffer instead of directly accessing physics data
+    RoR::GfxActor* gfx_actor = actor->GetGfxActor();
+    if (!gfx_actor)
     {
-        if (beam->bm_broken != 0)
-        {
-            beambroken++;
-        }
-        beamstress += std::abs(beam->stress);
-        float current_deformation = fabs(beam->L - beam->refL);
-        if (fabs(current_deformation) > 0.0001f && beam->bm_type != BEAM_HYDRO)
-        {
-            beamdeformed++;
-        }
-        average_deformation += current_deformation;
+        return;
     }
 
-    m_stat_health = ((float)beambroken / (float)actor->ar_num_beams) * 10.0f + ((float)beamdeformed / (float)actor->ar_num_beams);
-    m_stat_broken_beams = beambroken;
-    m_stat_deformed_beams = beamdeformed;
-    m_stat_beam_stress = beamstress;
-    m_stat_mass_Kg = mass;
-    m_stat_avg_deform = average_deformation;
-    m_stat_gcur_x = gcur.x;
-    m_stat_gcur_y = gcur.y;
-    m_stat_gcur_z = gcur.z;
-    m_stat_gmax_x = gmax.x;
-    m_stat_gmax_y = gmax.y;
-    m_stat_gmax_z = gmax.z;
+    const ActorSB& simbuf = gfx_actor->GetSimDataBuffer();
+
+    m_stat_health = ((float)simbuf.simbuf_broken_beams / (float)simbuf.simbuf_num_beams) * 10.0f 
+                   + ((float)simbuf.simbuf_deformed_beams / (float)simbuf.simbuf_num_beams);
+    m_stat_broken_beams = simbuf.simbuf_broken_beams;
+    m_stat_deformed_beams = simbuf.simbuf_deformed_beams;
+    m_stat_beam_stress = simbuf.simbuf_beam_stress;
+    m_stat_mass_Kg = simbuf.simbuf_total_mass;
+    m_stat_avg_deform = simbuf.simbuf_avg_deform;
+    m_stat_gcur_x = simbuf.simbuf_gforces.x;
+    m_stat_gcur_y = simbuf.simbuf_gforces.y;
+    m_stat_gcur_z = simbuf.simbuf_gforces.z;
+    m_stat_gmax_x = simbuf.simbuf_gforces_max.x;
+    m_stat_gmax_y = simbuf.simbuf_gforces_max.y;
+    m_stat_gmax_z = simbuf.simbuf_gforces_max.z;
 }
 
 const ImVec2 BUTTON_SIZE(18, 18);
