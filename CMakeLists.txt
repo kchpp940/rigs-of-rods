@@ -135,3 +135,23 @@ add_subdirectory(source/main)
 add_subdirectory(doc)
 
 feature_summary(WHAT ALL)
+
+find_package(Python3 COMPONENTS Interpreter)
+
+if(Python3_Interpreter_FOUND)
+    add_custom_target(check_consistency
+        COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tools/consistency_check/check_consistency.py" --verbose
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        COMMENT "Running vehicle input and state consistency checks"
+        VERBATIM
+    )
+    
+    add_custom_target(check_consistency_brief
+        COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tools/consistency_check/check_consistency.py" --brief
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        COMMENT "Running vehicle input and state consistency checks (brief mode)"
+        VERBATIM
+    )
+else()
+    message(WARNING "Python3 interpreter not found, check_consistency target will not be available")
+endif()

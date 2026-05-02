@@ -317,6 +317,8 @@ void registerEventTypeEnum(asIScriptEngine* engine)
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_LIGHTTOGGLE09",            EV_TRUCK_LIGHTTOGGLE09        ); ROR_ASSERT(result >= 0);
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_LIGHTTOGGLE10",            EV_TRUCK_LIGHTTOGGLE10        ); ROR_ASSERT(result >= 0);
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_MANUAL_CLUTCH",            EV_TRUCK_MANUAL_CLUTCH        ); ROR_ASSERT(result >= 0);
+    result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_MANUAL_CLUTCH_MODIFIER_25", EV_TRUCK_MANUAL_CLUTCH_MODIFIER_25 ); ROR_ASSERT(result >= 0);
+    result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_MANUAL_CLUTCH_MODIFIER_50", EV_TRUCK_MANUAL_CLUTCH_MODIFIER_50 ); ROR_ASSERT(result >= 0);
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_PARKING_BRAKE",            EV_TRUCK_PARKING_BRAKE        ); ROR_ASSERT(result >= 0);
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_TRAILER_PARKING_BRAKE",    EV_TRUCK_TRAILER_PARKING_BRAKE); ROR_ASSERT(result >= 0);
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_RIGHT_MIRROR_LEFT",        EV_TRUCK_RIGHT_MIRROR_LEFT    ); ROR_ASSERT(result >= 0);
@@ -344,6 +346,7 @@ void registerEventTypeEnum(asIScriptEngine* engine)
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_SHIFT_HIGHRANGE",          EV_TRUCK_SHIFT_HIGHRANGE      ); ROR_ASSERT(result >= 0);
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_SHIFT_LOWRANGE",           EV_TRUCK_SHIFT_LOWRANGE       ); ROR_ASSERT(result >= 0);
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_SHIFT_MIDRANGE",           EV_TRUCK_SHIFT_MIDRANGE       ); ROR_ASSERT(result >= 0);
+    result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_CYCLE_GEAR_RANGES",       EV_TRUCK_CYCLE_GEAR_RANGES    ); ROR_ASSERT(result >= 0);
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_SHIFT_NEUTRAL",            EV_TRUCK_SHIFT_NEUTRAL        ); ROR_ASSERT(result >= 0);
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_SHIFT_UP",                 EV_TRUCK_SHIFT_UP             ); ROR_ASSERT(result >= 0);
     result = engine->RegisterEnumValue("inputEvents", "EV_TRUCK_STARTER",                  EV_TRUCK_STARTER              ); ROR_ASSERT(result >= 0);
